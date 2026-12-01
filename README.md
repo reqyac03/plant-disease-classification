@@ -201,32 +201,32 @@ images from other classes to them.
 
 ### Dataset Distribution
 
-![PlantVillage class distribution](results/plantvillage_class_distribution.png)
+![PlantVillage class distribution](RESULTS/plantvillage_class_distribution.png)
 
 ### Sample Images and Labels
 
-![PlantVillage sample images](results/plantvillage_sample_images.png)
+![PlantVillage sample images](RESULTS/plantvillage_sample_images.png)
 
 ### Class Weights
 
-![Class weights used during CNN training](results/method1_class_weights.png)
+![Class weights used during CNN training](RESULTS/method1_class_weights.png)
 
 ### Training and Validation Curves
 
-![CNN training and validation curves](results/method1_training_curves.png)
+![CNN training and validation curves](RESULTS/method1_training_curves.png)
 
 ### Per-Class F1-scores
 
-![Per-class F1-scores](results/method1_per_class_f1.png)
+![Per-class F1-scores](RESULTS/method1_per_class_f1.png)
 
 ### Raw Confusion Matrix
 
-![Raw confusion matrix](results/method1_confusion_matrix.png)
+![Raw confusion matrix](RESULTS/method1_confusion_matrix.png)
 
 ### Normalized Confusion Matrix
 
-![Normalized confusion matrix](results/method1_normalized_confusion_matrix.png)
+![Normalized confusion matrix](RESULTS/method1_normalized_confusion_matrix.png)
 
 ### Prediction Examples
 
-![Prediction examples](results/method1_prediction_examples.png)
+![Prediction examples](RESULTS/method1_prediction_examples.png)
