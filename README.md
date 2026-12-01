@@ -230,3 +230,98 @@ images from other classes to them.
 ### Prediction Examples
 
 ![Prediction examples](RESULTS/method1_prediction_examples.png)
+
+## Source and AI Disclosure
+
+### PlantVillage Dataset
+
+**Source:**  
+[PlantVillage dataset on Kaggle](https://www.kaggle.com/datasets/mohitsingh1804/plantvillage)
+
+**Used for:**
+
+- Dataset analysis and visualization
+- Training, validation, and testing
+- Evaluation of the image-classification model
+
+**My contribution:**
+
+- I selected the plant disease classification problem and dataset.
+- I verified the dataset folder structure and the 38 class annotations.
+- I examined the class distribution and identified the class imbalance.
+- I created stratified training, validation, and testing subsets.
+- I executed the model training and interpreted the actual results.
+
+### TensorFlow and Keras
+
+**Source:**  
+TensorFlow and Keras Python libraries.
+
+**Used for:**
+
+- Image loading and preprocessing
+- Data augmentation
+- CNN construction
+- Model training
+- Test-set prediction
+
+**My contribution:**
+
+- I selected and reviewed the implementation settings.
+- I ran the notebook from top to bottom.
+- I verified the training output and model predictions.
+- I retained the executed results in the submitted notebook.
+
+### Scikit-learn
+
+**Source:**  
+Scikit-learn Python library.
+
+**Used for:**
+
+- Stratified dataset splitting
+- Balanced class-weight calculation
+- Accuracy, precision, recall, and F1-score
+- Classification reports
+- Raw and normalized confusion matrices
+
+**My contribution:**
+
+- I selected the evaluation metrics.
+- I calculated class weights using only the training subset.
+- I generated and reviewed the overall and per-class results.
+- I interpreted the metrics based on the actual model output.
+
+### Microsoft 365 Copilot
+
+**Tool:**  
+Microsoft 365 Copilot, based on the GPT-5 reasoning model.
+
+**Used for:**
+
+- Organizing the notebook workflow
+- Assisting with the class-weighted CNN implementation
+- Troubleshooting errors
+
+**My contribution:**
+
+- I reviewed the suggested code before using it.
+- I ran all notebook cells and checked their outputs.
+- I corrected errors and reran the affected sections.
+- I verified that all 38 classes appeared in each dataset subset.
+- I confirmed that the class weights were calculated from the training subset.
+- I interpreted and reported the actual experimental results.
+
+**Example of AI output that required correction:**
+
+Several tables and plots were originally displayed in Google Colab but were
+not saved as separate files. I noticed this problem when the output
+verification cell reported that the expected CSV and PNG files were missing.
+I corrected the problem by adding explicit `to_csv()` and `savefig()` commands
+to the relevant cells. I reran those cells and the verification cell until
+all expected result files were found.
+
+Another problem was that `compute_class_weight` was initially undefined in
+the active Colab runtime. I identified the issue from the `NameError` message.
+I corrected it by importing `compute_class_weight` from
+`sklearn.utils.class_weight` before calculating the class weights.
