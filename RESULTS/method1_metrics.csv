@@ -1,0 +1,2 @@
+Method,Accuracy,Macro Precision,Macro Recall,Macro F1-score,Weighted Precision,Weighted Recall,Weighted F1-score,Training Time in Minutes
+Small CNN with class-weighted training,0.8858335379327277,0.8602453809963672,0.8979514526751523,0.8695460950231303,0.9037986591922383,0.8858335379327277,0.8881832047804674,9.757556970914205
