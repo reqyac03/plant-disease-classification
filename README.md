@@ -604,44 +604,216 @@ Compared with Method 1, Method 3 improved test accuracy by 0.0879 and macro F1-s
 
 Compared with Method 2, Method 3 improved test accuracy by 0.1613 and macro F1-score by 0.1991.
 
+## Selected Per-Class Results
 
-## Visual Results
+Overall metrics summarize model performance, but per-class evaluation reveals which crop-and-condition categories were easier or more difficult for each method.
 
-### Dataset Distribution
+The complete classification reports for all 38 classes are available in the results folders. The following sections highlight selected high- and low-performing classes.
 
-![PlantVillage class distribution](RESULTS/plantvillage_class_distribution.png)
+### Method 1 Selected Per-Class Results
 
-### Sample Images and Labels
+Method 1 performed particularly well on several visually distinctive classes.
 
-![PlantVillage sample images](RESULTS/plantvillage_sample_images.png)
+#### Strong Method 1 Classes
 
-### Class Weights
+| Class | Precision | Recall | F1 | Test Images |
+|:---|---:|---:|---:|---:|
+| Corn (maize) - Common rust | 1.0000 | 0.9721 | 0.9858 | 179 |
+| Corn (maize) - healthy | 0.9940 | 0.9540 | 0.9736 | 174 |
+| Squash - Powdery mildew | 0.9512 | 0.9927 | 0.9715 | 275 |
+| Strawberry - Leaf scorch | 0.9645 | 0.9760 | 0.9702 | 167 |
+| Orange - Huanglongbing | 0.9935 | 0.9322 | 0.9619 | 826 |
 
-![Class weights used during CNN training](RESULTS/method1_class_weights.png)
+#### Difficult Method 1 Classes
 
-### Training and Validation Curves
+| Class | Precision | Recall | F1 | Test Images |
+|:---|---:|---:|---:|---:|
+| Tomato - Target Spot | 0.7574 | 0.7251 | 0.7409 | 211 |
+| Corn (maize) - Gray leaf spot | 0.5827 | 0.9610 | 0.7255 | 77 |
+| Potato - healthy | 0.5641 | 0.9565 | 0.7097 | 23 |
+| Tomato - Spider mites | 0.6013 | 0.7183 | 0.6546 | 252 |
 
-![CNN training and validation curves](RESULTS/method1_training_curves.png)
+Potato - healthy had high recall but substantially lower precision. The model recovered most true Potato - healthy images but also incorrectly assigned images from other classes to that label.
 
-### Per-Class F1-scores
+Tomato - Spider mites had both lower precision and lower recall, indicating a broader difficulty distinguishing that condition from visually related tomato classes.
 
-![Per-class F1-scores](RESULTS/method1_per_class_f1.png)
+---
 
-### Raw Confusion Matrix
+### Method 2 Selected Per-Class Results
 
-![Raw confusion matrix](RESULTS/method1_confusion_matrix.png)
+Method 2 performed strongly when a class had a distinctive global color distribution. Its weakest results occurred when color information alone was insufficient to separate visually related conditions.
 
-### Normalized Confusion Matrix
+#### Strong Method 2 Classes
 
-![Normalized confusion matrix](RESULTS/method1_normalized_confusion_matrix.png)
+| Class | F1 |
+|:---|---:|
+| Corn (maize) - Common rust | 0.9972 |
+| Corn (maize) - healthy | 0.9745 |
+| Tomato - healthy | 0.9514 |
+| Cherry (including sour) - healthy | 0.9318 |
+| Blueberry - healthy | 0.9251 |
 
-### Prediction Examples
+#### Difficult Method 2 Classes
 
-![Prediction examples](RESULTS/method1_prediction_examples.png)
+| Class | F1 |
+|:---|---:|
+| Apple - Cedar apple rust | 0.3143 |
+| Corn (maize) - Gray leaf spot | 0.4625 |
+| Potato - healthy | 0.5205 |
+| Cherry (including sour) - Powdery mildew | 0.6014 |
+| Tomato - Early blight | 0.6307 |
 
-## Source and AI Disclosure
+The result for Tomato - healthy is a useful example of how the methods behaved differently. Method 2 achieved an F1-score of 0.9514 for this class, compared with 0.7611 for Method 1. This suggests that the global color distribution was especially useful for identifying many healthy tomato leaves.
 
-### PlantVillage Dataset
+However, Method 2 achieved only 0.3143 F1 for Apple - Cedar apple rust. This indicates that similar global color values can occur across different conditions even when their lesion placement, texture, or shape differs.
+
+### Method 2 Largest Class Confusions
+
+| True Class | Most Common Incorrect Prediction | Confused Images | Test Images | Confusion Proportion |
+|:---|:---|---:|---:|---:|
+| Corn - Gray leaf spot | Corn - Northern Leaf Blight | 29 | 77 | 37.66% |
+| Cherry - Powdery mildew | Apple - Cedar apple rust | 40 | 158 | 25.32% |
+| Apple - Cedar apple rust | Cherry - Powdery mildew | 7 | 41 | 17.07% |
+| Corn - Northern Leaf Blight | Corn - Gray leaf spot | 23 | 147 | 15.65% |
+
+The reciprocal confusion between Corn - Gray leaf spot and Corn - Northern Leaf Blight shows a limitation of global color histograms. The two conditions can have similar color distributions even when the spatial shapes and arrangements of their symptoms differ.
+
+The reciprocal confusion between Cherry - Powdery mildew and Apple - Cedar apple rust provides another example of why color distribution alone does not always contain enough information for disease classification.
+
+---
+
+### Method 3 Selected Per-Class Results
+
+Method 3 achieved the strongest per-class performance. Several classes reached a perfect F1-score of 1.0000 on the test subset.
+
+#### Strong Method 3 Classes
+
+| Class | F1 |
+|:---|---:|
+| Squash - Powdery mildew | 1.0000 |
+| Strawberry - healthy | 1.0000 |
+| Grape - healthy | 1.0000 |
+| Cherry (including sour) - healthy | 1.0000 |
+| Blueberry - healthy | 1.0000 |
+
+#### Difficult Method 3 Classes
+
+| Class | F1 |
+|:---|---:|
+| Tomato - Target Spot | 0.8578 |
+| Corn (maize) - Gray leaf spot | 0.8621 |
+| Tomato - Early blight | 0.8741 |
+| Tomato - healthy | 0.8782 |
+| Corn (maize) - Northern Leaf Blight | 0.9058 |
+
+Even the lowest Method 3 class F1-score remained above 0.85. The remaining weaker categories were concentrated among visually related tomato and corn conditions.
+
+### Method 3 Largest Class Confusions
+
+| True Class | Most Common Incorrect Prediction | Confused Images | Test Images | Confusion Proportion |
+|:---|:---|---:|---:|---:|
+| Tomato - Target Spot | Tomato - healthy | 35 | 211 | 16.59% |
+| Corn - Northern Leaf Blight | Corn - Gray leaf spot | 21 | 147 | 14.29% |
+| Tomato - Early blight | Tomato - Late blight | 15 | 150 | 10.00% |
+| Tomato - Spider mites | Tomato - healthy | 16 | 252 | 6.35% |
+| Peach - healthy | Apple - healthy | 3 | 54 | 5.56% |
+
+Most of the largest Method 3 confusions occurred between conditions affecting the same crop. This indicates that the model generally recognized the crop correctly but sometimes had difficulty distinguishing closely related disease patterns.
+
+## Error Analysis of the Best Method
+
+Method 3 was the highest-ranked method and was therefore used for the required manual error analysis.
+
+The fine-tuned ResNet50 incorrectly classified 214 of the 8,146 test images. Ten diverse high-confidence errors were selected for manual examination. One example was selected from each of ten different true-to-predicted error pairs.
+
+The selected examples are stored in:
+
+- `results/method3/method3_ten_error_samples.png`
+- `results/method3/method3_ten_error_samples.csv`
+- `results/method3/method3_manual_error_analysis_template.csv`
+
+### Ten Selected Misclassifications
+
+| Sample | True Class | Predicted Class | General Observation |
+|---:|:---|:---|:---|
+| 1 | Tomato - Late blight | Tomato - healthy | Visible symptoms were limited or subtle across much of the leaf. |
+| 2 | Corn - Northern Leaf Blight | Corn - Gray leaf spot | The image contained lesion patterns that overlapped visually with another corn condition. |
+| 3 | Tomato - Yellow Leaf Curl Virus | Tomato - Spider mites | The leaf showed distortion and discoloration that could resemble another tomato stress pattern. |
+| 4 | Tomato - Early blight | Tomato - Late blight | Both labels represent tomato blight conditions with overlapping dark damaged regions. |
+| 5 | Tomato - Target Spot | Tomato - healthy | Much of the visible leaf remained green, while affected regions occupied a smaller area. |
+| 6 | Tomato - Late blight | Tomato - Septoria leaf spot | Localized damaged regions resembled another tomato leaf-spot condition. |
+| 7 | Tomato - Bacterial spot | Tomato - Target Spot | The image contained localized spots that could support either tomato lesion label. |
+| 8 | Tomato - Spider mites | Tomato - healthy | The symptoms were subtle relative to the larger healthy-looking green area. |
+| 9 | Corn - Common rust | Corn - Northern Leaf Blight | The corn leaf contained elongated or localized markings shared by multiple corn classes. |
+| 10 | Tomato - Early blight | Tomato - healthy | The leaf contained large green areas and less visually dominant disease evidence. |
+
+These observations describe visible image characteristics and model behavior within the dataset. They are not independent biological diagnoses.
+
+### Failure Patterns
+
+The ten selected errors can be grouped into five recurring patterns.
+
+#### 1. Similar Conditions on the Same Crop
+
+Several errors occurred between diseases affecting the same crop:
+
+- Tomato - Early blight predicted as Tomato - Late blight
+- Tomato - Late blight predicted as Tomato - Septoria leaf spot
+- Tomato - Bacterial spot predicted as Tomato - Target Spot
+- Corn - Northern Leaf Blight predicted as Corn - Gray leaf spot
+- Corn - Common rust predicted as Corn - Northern Leaf Blight
+
+These classes share the same general leaf structure and may contain overlapping visible features such as discoloration, spots, or damaged regions. The model therefore had to distinguish the disease primarily from symptom details rather than from crop appearance.
+
+#### 2. Diseased Leaves Predicted as Healthy
+
+Several diseased examples were predicted as healthy:
+
+- Tomato - Late blight predicted as Tomato - healthy
+- Tomato - Target Spot predicted as Tomato - healthy
+- Tomato - Spider mites predicted as Tomato - healthy
+- Tomato - Early blight predicted as Tomato - healthy
+
+In these examples, much of the visible leaf remained green or the symptoms occupied a limited part of the image. The model may have given greater importance to the larger healthy-looking region than to smaller affected areas.
+
+#### 3. Subtle or Localized Symptoms
+
+Some selected leaves contained symptoms that were faint, small, or concentrated in one part of the leaf. When evidence was limited, the overall image could resemble a healthy leaf or another condition with similar localized damage.
+
+#### 4. Overlapping Lesion Appearance
+
+Different disease labels sometimes contained similar spots, discoloration, edge damage, or dark regions. The model could recognize that the leaf was abnormal while still selecting the incorrect disease label.
+
+#### 5. Image Presentation Differences
+
+The selected errors varied in:
+
+- Leaf size within the frame
+- Orientation
+- Cropping
+- Shadows
+- Background exposure
+- Symptom location
+- Amount of visible healthy tissue
+
+These presentation differences may have influenced the learned representation in addition to the disease-related features.
+
+### Confidence of the Selected Errors
+
+The selected examples had prediction confidence values of approximately 0.993 to 1.000. Therefore, the model was not merely uncertain about these cases. It assigned very high probability to an incorrect class.
+
+This shows that softmax confidence should not automatically be interpreted as correctness. A model can be highly confident when visually related conditions share features or when the training data reinforces an incorrect decision boundary.
+
+## Per-Class Analysis Conclusion
+
+The per-class results reinforce the overall method ranking:
+
+- Method 2 performed well for classes distinguishable through global color but struggled when spatial disease patterns were important.
+- Method 1 improved performance by learning spatial image features directly from PlantVillage.
+- Method 3 produced the strongest and most balanced per-class results through pretrained features and partial fine-tuning.
+- The remaining Method 3 errors were concentrated among visually related conditions, especially tomato and corn classes.
+
+
 
 **Source:**  
 [PlantVillage dataset on Kaggle](https://www.kaggle.com/datasets/mohitsingh1804/plantvillage)
