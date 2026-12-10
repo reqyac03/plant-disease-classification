@@ -1,0 +1,16 @@
+filename,exists,size_bytes,size_mb
+method2_rgb_histogram_features.npz,True,10475240,9.989967346191406
+method2_best_model.keras,True,805835,0.7685041427612305
+method2_overall_results.csv,True,389,0.00037097930908203125
+method2_classification_report.csv,True,3477,0.0033159255981445312
+method2_test_predictions.csv,True,1689068,1.6108207702636719
+method2_summary.json,True,497,0.00047397613525390625
+method2_training_history.csv,True,3048,0.00290679931640625
+method2_training_curves.png,True,256047,0.2441854476928711
+method2_per_class_f1.png,True,564030,0.5379009246826172
+method2_normalized_confusion_matrix.png,True,797749,0.7607927322387695
+method2_normalized_confusion_matrix.csv,True,15866,0.015130996704101562
+method2_largest_confusions.csv,True,3026,0.0028858184814453125
+methods_1_and_2_comparison.csv,True,261,0.00024890899658203125
+method2_minus_method1_differences.csv,True,192,0.00018310546875
+methods_1_and_2_comparison.png,True,127407,0.1215047836303711

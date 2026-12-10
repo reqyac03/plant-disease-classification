@@ -1,0 +1,39 @@
+true_class,most_confused_with,confused_images,true_class_test_images,confusion_proportion
+Corn (maize) - Cercospora leaf spot Gray leaf spot,Corn (maize) - Northern Leaf Blight,29,77,0.37662337662337664
+Cherry (including sour) - Powdery mildew,Apple - Cedar apple rust,40,158,0.25316455696202533
+Apple - Cedar apple rust,Cherry (including sour) - Powdery mildew,7,41,0.17073170731707318
+Corn (maize) - Northern Leaf Blight,Corn (maize) - Cercospora leaf spot Gray leaf spot,23,147,0.1564625850340136
+Tomato - Spider mites Two-spotted spider mite,Tomato - Target Spot,23,252,0.09126984126984126
+Tomato - Late blight,Squash - Powdery mildew,23,287,0.08013937282229965
+Grape - Esca (Black Measles),Grape - Black rot,16,207,0.07729468599033816
+"Pepper, bell - healthy",Grape - healthy,17,222,0.07657657657657657
+Apple - healthy,Tomato - Early blight,17,246,0.06910569105691057
+Tomato - Leaf Mold,Apple - Apple scab,8,143,0.055944055944055944
+Peach - Bacterial spot,Potato - Late blight,19,344,0.055232558139534885
+Raspberry - healthy,Grape - Black rot,3,55,0.05454545454545454
+Tomato - Early blight,Potato - Late blight,8,150,0.05333333333333334
+Tomato - Tomato Yellow Leaf Curl Virus,Tomato - Spider mites Two-spotted spider mite,42,803,0.052303860523038606
+Grape - Black rot,Tomato - Bacterial spot,9,177,0.05084745762711865
+Potato - healthy,Cherry (including sour) - healthy,1,23,0.043478260869565216
+Apple - Apple scab,Apple - Black rot,4,94,0.0425531914893617
+Tomato - Septoria leaf spot,Apple - Black rot,11,265,0.04150943396226415
+"Pepper, bell - Bacterial spot",Apple - Black rot,6,150,0.04
+Tomato - Target Spot,Tomato - Spider mites Two-spotted spider mite,8,211,0.037914691943127965
+Strawberry - Leaf scorch,Tomato - Late blight,6,167,0.03592814371257485
+Soybean - healthy,"Pepper, bell - healthy",27,764,0.03534031413612566
+Potato - Early blight,Potato - Late blight,5,150,0.03333333333333333
+Apple - Black rot,Cherry (including sour) - healthy,3,93,0.03225806451612903
+Orange - Haunglongbing (Citrus greening),Tomato - Tomato Yellow Leaf Curl Virus,24,826,0.029055690072639227
+Tomato - Bacterial spot,Apple - Cedar apple rust,9,319,0.02821316614420063
+Potato - Late blight,Apple - Apple scab,3,150,0.02
+Peach - healthy,Apple - healthy,1,54,0.018518518518518517
+Squash - Powdery mildew,Corn (maize) - Northern Leaf Blight,5,275,0.01818181818181818
+Tomato - Tomato mosaic virus,Tomato - Spider mites Two-spotted spider mite,1,56,0.017857142857142856
+Grape - healthy,Soybean - healthy,1,64,0.015625
+Strawberry - healthy,Apple - Apple scab,1,68,0.014705882352941176
+Blueberry - healthy,Apple - Apple scab,3,226,0.01327433628318584
+Grape - Leaf blight (Isariopsis Leaf Spot),Grape - Black rot,2,162,0.012345679012345678
+Corn (maize) - healthy,Squash - Powdery mildew,2,174,0.011494252873563218
+Cherry (including sour) - healthy,Apple - Black rot,1,128,0.0078125
+Corn (maize) - Common rust ,Tomato - Late blight,1,179,0.00558659217877095
+Tomato - healthy,Cherry (including sour) - Powdery mildew,1,239,0.0041841004184100415

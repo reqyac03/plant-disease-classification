@@ -1,0 +1,15 @@
+{
+    "method": "RGB color histograms + fully connected neural network",
+    "test_loss": 0.6166152358055115,
+    "accuracy": 0.8124232752271053,
+    "macro_precision": 0.7499572259884738,
+    "macro_recall": 0.8121969080973824,
+    "macro_f1": 0.7703356347035095,
+    "weighted_f1": 0.8158596754421352,
+    "completed_epochs": 30,
+    "best_epoch": 30,
+    "training_time_minutes": 0.7652622779210408,
+    "histogram_bins_per_channel": 32,
+    "feature_count": 96,
+    "model_parameters": 64166
+}

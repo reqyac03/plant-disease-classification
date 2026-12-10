@@ -1,0 +1,3 @@
+method,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1
+Method 1: Class-weighted small CNN,0.8858,0.8602,0.898,0.8695,0.8882
+Method 2: RGB histograms + MLP,0.8124232752271053,0.7499572259884738,0.8121969080973824,0.7703356347035095,0.8158596754421352
