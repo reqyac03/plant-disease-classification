@@ -813,7 +813,172 @@ The per-class results reinforce the overall method ranking:
 - Method 3 produced the strongest and most balanced per-class results through pretrained features and partial fine-tuning.
 - The remaining Method 3 errors were concentrated among visually related conditions, especially tomato and corn classes.
 
+## Visual Results
 
+The following figures summarize the dataset, training behavior, per-class performance, class confusions, method comparison, predictions, and manual error analysis.
+
+All image paths are relative to the repository root. Method 1 files are stored directly inside `RESULTS`, while Method 2 and Method 3 files are stored in their corresponding subfolders.
+
+---
+
+### Dataset Distribution
+
+The PlantVillage dataset contains 54,305 images distributed across 38 crop-and-condition classes. The distribution is imbalanced, which motivated stratified splitting, balanced class weights, and macro-averaged evaluation metrics.
+
+![PlantVillage class distribution](RESULTS/plantvillage_class_distribution.png)
+
+### Sample Images and Labels
+
+The sample-image figure verifies that the dataset images can be loaded correctly and that the folder-derived labels correspond to the displayed leaf images.
+
+![PlantVillage sample images and labels](RESULTS/plantvillage_sample_images.png)
+
+---
+
+## Method 1 Visual Results
+
+### Method 1 Class Weights
+
+Balanced class weights were calculated using only the training subset. Underrepresented classes received larger weights, while classes with more training images received smaller weights.
+
+![Method 1 class weights](RESULTS/method1_class_weights.png)
+
+### Method 1 Training Behavior
+
+The following figure shows the training and validation accuracy and loss of the class-weighted CNN across its eight completed epochs.
+
+![Method 1 training and validation curves](RESULTS/method1_training_curves.png)
+
+Training accuracy increased across the completed epochs, while validation performance fluctuated. Early stopping restored the best available model weights before test evaluation.
+
+### Method 1 Per-Class F1-Scores
+
+The per-class F1 chart shows performance differences across the 38 PlantVillage classes.
+
+![Method 1 per-class F1-scores](RESULTS/method1_per_class_f1.png)
+
+Method 1 performed strongly for classes including Corn - Common rust, Corn - healthy, and Squash - Powdery mildew. Tomato - Spider mites, Potato - healthy, and Corn - Gray leaf spot were among its more difficult classes.
+
+### Method 1 Raw Confusion Matrix
+
+The raw confusion matrix shows the number of test images assigned to every true-and-predicted class combination.
+
+![Method 1 raw confusion matrix](RESULTS/method1_confusion_matrix.png)
+
+### Method 1 Normalized Confusion Matrix
+
+The normalized confusion matrix shows the proportion of each true class assigned to every predicted class.
+
+![Method 1 normalized confusion matrix](RESULTS/method1_normalized_confusion_matrix.png)
+
+Each row represents a true class, while each column represents a predicted class. A darker diagonal indicates stronger correct classification.
+
+### Method 1 Prediction Examples
+
+The following figure presents selected Method 1 test predictions.
+
+![Method 1 prediction examples](RESULTS/method1_prediction_examples.png)
+
+---
+
+## Method 2 Visual Results
+
+### Method 2 Training Behavior
+
+The Method 2 training curves summarize the behavior of the RGB-histogram MLP across 30 completed epochs.
+
+![Method 2 training and validation curves](RESULTS/method2/method2_training_curves.png)
+
+Validation loss continued improving through epoch 30. The difference between training and validation behavior was influenced by dropout, class-weighted optimization, and the simpler histogram feature representation.
+
+### Method 2 Per-Class F1-Scores
+
+The Method 2 per-class chart compares the F1-score of every class with the method's macro F1-score of `0.7703`.
+
+![Method 2 per-class F1-scores](RESULTS/method2/method2_per_class_f1.png)
+
+Blue bars represent classes at or above the macro F1-score. Red bars represent classes below it.
+
+Method 2 performed strongly for several classes with distinctive global color distributions. It struggled more with classes that required spatial, lesion-shape, or texture information.
+
+### Method 2 Normalized Confusion Matrix
+
+The normalized confusion matrix shows Method 2's correct classifications and its most important class confusions.
+
+![Method 2 normalized confusion matrix](RESULTS/method2/method2_normalized_confusion_matrix.png)
+
+The strongest observed confusion was Corn - Gray leaf spot predicted as Corn - Northern Leaf Blight. This supports the conclusion that global color histograms cannot always separate conditions with similar color distributions but different spatial symptom patterns.
+
+### Methods 1 and 2 Comparison
+
+The following figure compares Methods 1 and 2 using accuracy, macro precision, macro recall, and macro F1-score.
+
+![Methods 1 and 2 test comparison](RESULTS/method2/methods_1_and_2_comparison.png)
+
+Method 1 outperformed Method 2 across all four metrics. This supports the conclusion that learned convolutional features preserved useful spatial information that RGB histograms discarded.
+
+---
+
+## Method 3 Visual Results
+
+### Method 3 Two-Stage Training Behavior
+
+The Method 3 curves combine the frozen-backbone stage and the partial fine-tuning stage into one 18-epoch timeline.
+
+![Method 3 two-stage training curves](RESULTS/method3/method3_training_curves.png)
+
+The dashed vertical line marks the transition between:
+
+- Epochs 1 through 10: frozen ResNet50 backbone
+- Epochs 11 through 18: partial fine-tuning
+
+Partial fine-remain strong.
+
+Several classes achieved an F1-score of `1.0000`. The lowest Method 3 class F1-score was `0.8578` for Tomato - Target Spot.
+
+### Method 3 Normalized Confusion Matrix
+
+The following matrix shows the normalized class-confusion patterns of the selected fine-tuned ResNet50 model.
+
+RESULTS/method3/method3_normalized_confusion_matrix.png
+
+The dark diagonal reflects strong correct-class proportions across most of the 38 classes. Remaining off-diagonal errors were concentrated among related tomato and corn conditions.
+
+### Ten Misclassified Method 3 Images
+
+The following figure displays ten diverse high-confidence errors selected for the required manual reflection analysis.
+
+RESULTS/method3/method3_ten_error_samples.png
+
+Each example includes:
+
+- Ground-truth class
+- Predicted class
+- Prediction confidence
+
+The examples show recurring confusion among related tomato diseases, related corn conditions, and diseased leaves with substantial healthy-looking regions.
+
+---
+
+## Final Three-Method Comparison
+
+The following figure presents the official test-set comparison of all three methods.
+
+RESULTS/method3/three_methods_comparison.png
+
+The comparison shows that:
+
+- Method 3 produced the highest score for every principal metric.
+- Method 1 ranked second and demonstrated the value of spatial features learned directly from PlantVillage.
+- Method 2 ranked third but provided a fast and compact manually engineered baseline.
+
+The final ranking by macro F1-score was:
+
+1. Method 3: Fine-tuned ResNet50, `0.9694`
+2. Method 1: Class-weighted small CNN, `0.8695`
+3. Method 2: RGB histograms with an MLP, `0.7703`
+
+Generated feature archives and model checkpoints are not stored in GitHub. They can be reproduced by running the notebooks and are excluded through `.gitignore`.
 
 **Source:**  
 [PlantVillage dataset on Kaggle](https://www.kaggle.com/datasets/mohitsingh1804/plantvillage)
@@ -826,11 +991,18 @@ The per-class results reinforce the overall method ranking:
 
 **My contribution:**
 
-- I selected the plant disease classification problem and dataset.
-- I verified the dataset folder structure and the 38 class annotations.
+- I selected plant disease classification as the project problem.
+- I selected the PlantVillage color-image collection.
+- I verified the dataset folder structure and all 38 class annotations.
+- I confirmed that the selected collection contained 54,305 RGB images.
 - I examined the class distribution and identified the class imbalance.
-- I created stratified training, validation, and testing subsets.
-- I executed the model training and interpreted the actual results.
+- I created the stratified training, validation, and testing subsets.
+- I verified that all 38 classes appeared in every subset.
+- I verified that no image appeared in more than one subset.
+- I retained the original validation and testing distributions.
+- I did not upload or redistribute the dataset through GitHub.
+
+---
 
 ### TensorFlow and Keras
 
@@ -840,17 +1012,58 @@ TensorFlow and Keras Python libraries.
 **Used for:**
 
 - Image loading and preprocessing
+- Image resizing
 - Data augmentation
 - CNN construction
+- Fully connected neural-network construction
+- ResNet50 transfer learning
+- ImageNet weight loading
 - Model training
+- Early stopping
+- Learning-rate reduction
+- Model checkpointing
 - Test-set prediction
+
 
 **My contribution:**
 
-- I selected and reviewed the implementation settings.
-- I ran the notebook from top to bottom.
-- I verified the training output and model predictions.
-- I retained the executed results in the submitted notebook.
+- I selected and reviewed the implementation settings for all three methods.
+- I selected the input dimensions, batch sizes, training epochs, optimizers, learning rates, loss functions, dropout values, and callbacks.
+- I selected the custom CNN as the first image-based baseline.
+- I selected RGB color histograms with a fully connected neural network as the second method.
+- I selected ResNet50 transfer learning as the third method.
+- I reviewed the model summaries and verified their input and output shapes.
+- I executed the training procedures and retained the actual outputs.
+- I selected the best Method 3 checkpoint using validation loss before evaluating the test subset.
+- I interpreted the training curves and final test results.
+
+---
+
+### ResNet50 and ImageNet Pretraining
+
+**Source:** ResNet50 implementation provided through TensorFlow and Keras, using ImageNet-pretrained weights
+
+**Used for:**
+
+- Transfer learning in Method 3
+- Frozen-backbone feature extraction during Stage 1
+- Partial backbone fine-tuning during Stage 2
+- ResNet50-specific input preprocessing
+
+**My contribution:**
+
+- I selected ResNet50 as the transfer-learning architecture.
+- I replaced the original ImageNet classification head with a 38-class output layer.
+- I selected a two-stage training strategy.
+- I first trained the new classification head while keeping the complete backbone frozen.
+- I then selected the final 30 backbone layers for possible fine-tuning.
+- I kept BatchNormalization layers frozen during fine-tuning.
+- I selected a fine-tuning learning rate of `0.00001`.
+- I compared Stage 1 and Stage 2 using validation loss.
+- I selected the partially fine-tuned Stage 2 checkpoint for final testing.
+- I interpreted the final performance and remaining class confusions.
+
+---
 
 ### Scikit-learn
 
@@ -867,10 +1080,62 @@ Scikit-learn Python library.
 
 **My contribution:**
 
-- I selected the evaluation metrics.
+- I selected the evaluation metrics used across the three methods.
+- I used the same metrics for all three methods to support a fair comparison.
 - I calculated class weights using only the training subset.
+- I used macro F1-score as the primary imbalance-aware ranking metric.
 - I generated and reviewed the overall and per-class results.
-- I interpreted the metrics based on the actual model output.
+- I interpreted the metrics using the actual model outputs.
+- I did not alter or invent metric values.
+
+---
+
+### NumPy and pandas
+
+**Source:** NumPy and pandas Python libraries
+
+**Used for:**
+
+- Numerical array processing
+- RGB histogram calculations
+- Feature-matrix construction
+- Label-array construction
+- Dataset-table management
+- Result-table creation
+- CSV export
+- Prediction-table creation
+- Output verification
+
+**My contribution:**
+
+- I selected 32 histogram bins for each RGB channel.
+- I used 96 total features for Method 2.
+- I normalized each color-channel histogram independently.
+- I verified the training, validation, and testing feature-array shapes.
+- I reviewed the generated result tables.
+- I preserved the actual test predictions and metric values.
+
+---
+
+### Pillow
+
+**Source:** Pillow Python imaging library
+
+**Used for:**
+
+- Opening PlantVillage image files
+- Converting images to RGB format
+- Extracting RGB color information
+- Displaying selected test errors for manual analysis
+
+**My contribution:**
+
+- I verified that the images were readable.
+- I reviewed the image-conversion process.
+- I visually inspected dataset samples and misclassified test images.
+- I used the images to identify recurring failure patterns in the best-performing method.
+
+---
 
 ### Microsoft 365 Copilot
 
@@ -905,3 +1170,4 @@ Another problem was that `compute_class_weight` was initially undefined in
 the active Colab runtime. I identified the issue from the `NameError` message.
 I corrected it by importing `compute_class_weight` from
 `sklearn.utils.class_weight` before calculating the class weights.
+Also, Keras initially could not reload the selected Method 3 checkpoint because it could not locate `preprocess_input`. I corrected the loading code by supplying the function through `custom_objects`, then compiled and successfully evaluated the model on all 8,146 test images.
