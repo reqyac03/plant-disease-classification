@@ -361,44 +361,249 @@ The three methods differ in how they represent and learn visual information:
  
 Method 2 is the fastest and smallest approach but discards spatial structure. Method 1 learns spatial features directly from the project dataset. Method 3 combines spatial feature learning with knowledge transferred from large-scale pretraining.
 
-### Supplementary Metrics
+## Method 2: RGB Color Histograms with a Fully Connected Neural Network
+ 
+### Method Overview
+ 
+Method 2 uses manually engineered RGB color-histogram features rather than learning spatial filters directly from image pixels.
+ 
+For each image, a normalized histogram is calculated separately for the red, green, and blue channels. Each channel uses 32 bins, producing:
+ 
+```text
+32 red features + 32 green features + 32 blue features = 96 total features
+```
+ 
+Each channel histogram is normalized independently so that its values sum to 1. The three histograms are concatenated into a 96-dimensional feature vector.
+ 
+A fully connected neural network then uses these features to predict one of the 38 PlantVillage classes. Because the feature vector summarizes global color distribution, Method 2 does not preserve the location, shape, or spatial arrangement of visible symptoms.
+ 
+### Method 2 Architecture
+ 
+```text
+96 RGB histogram features
+↓
+Dense layer with 256 units and ReLU
+↓
+Batch normalization
+↓
+40% dropout
+↓
+Dense layer with 128 units and ReLU
+↓
+Batch normalization
+↓
+30% dropout
+↓
+38-class softmax output
+```
+ 
+### Method 2 Implementation Details
+ 
+| Setting | Value |
+|:---|:---|
+| Input representation | Normalized RGB color histograms |
+| Histogram bins per channel | 32 |
+| Total extracted features | 96 |
+| Number of classes | 38 |
+| Classifier | Fully connected neural network |
+| Hidden layers | 256 and 128 units |
+| Activation | ReLU |
+| Output activation | Softmax |
+| Batch size | 128 |
+| Maximum epochs | 30 |
+| Completed epochs | 30 |
+| Best epoch by validation loss | 30 |
+| Optimizer | Adam |
+| Initial learning rate | 0.001 |
+| Loss function | Sparse categorical cross-entropy |
+| Regularization | Batch normalization and dropout |
+| Imbalance strategy | Balanced class weights |
+| Class-weight source | Training subset only |
+| Callbacks | Early stopping, ReduceLROnPlateau, and model checkpointing |
+| Model parameters | 64,166 |
+| Random seed | 42 |
+| Training time | 0.77 minutes |
+ 
+Feature extraction was performed separately for the training, validation, and testing paths. The resulting feature matrices had the following shapes:
+ 
+| Subset | Feature Matrix Shape |
+|:---|:---|
+| Training | `(38,013, 96)` |
+| Validation | `(8,146, 96)` |
+| Testing | `(8,146, 96)` |
+ 
+The extracted feature archive was backed up to Google Drive but excluded from GitHub because it is a generated file that can be reproduced by running the notebook.
+ 
+### Method 2 Test Results
+ 
+| Accuracy | Macro Precision | Macro Recall | Macro F1 | Weighted F1 |
+|---:|---:|---:|---:|---:|
+| 0.8124 | 0.7500 | 0.8122 | 0.7703 | 0.8159 |
+ 
+Method 2 achieved 81.24% test accuracy and a macro F1-score of 0.7703. It ranked below Method 1 across all principal metrics.
+ 
+The result shows that global RGB color information is useful for distinguishing many PlantVillage classes, but it is less effective than directly learned convolutional features. Diseases with similar overall colors can remain difficult to distinguish when lesion shape, texture, and spatial location are removed from the representation.
+ 
+---
+ 
+## Method 3: ResNet50 Transfer Learning
+ 
+### Method Overview
+ 
+Method 3 uses transfer learning with ResNet50 pretrained on ImageNet. The original ImageNet classification head is removed and replaced with a new classification head for the 38 PlantVillage classes.
+ 
+The method uses a two-stage training strategy:
+ 
+1. **Stage 1:** Freeze the complete pretrained ResNet50 backbone and train only the new 38-class classification head.
+2. **Stage 2:** Unfreeze the final portion of the backbone and fine-tune it using a much smaller learning rate.
+ 
+This approach preserves general visual features learned from ImageNet while allowing the later ResNet50 layers to adapt to PlantVillage leaf and disease patterns.
+ 
+### Method 3 Architecture
+ 
+```text
+224 × 224 RGB image
+↓
+Training-only data augmentation
+↓
+ResNet50-specific input preprocessing
+↓
+ImageNet-pretrained ResNet50 backbone
+↓
+Global average pooling
+↓
+40% dropout
+↓
+38-class softmax output
+```
+ 
+Data augmentation was applied before ResNet50 preprocessing and included:
+ 
+- Horizontal and vertical flipping
+- Rotation
+- Zoom
+- Contrast adjustment
+ 
+### Stage 1: Frozen Backbone
+ 
+During Stage 1, all ResNet50 backbone parameters were frozen. Only the new 38-class output layer was trainable.
+ 
+| Setting | Value |
+|:---|:---|
+| Backbone | ResNet50 |
+| Pretrained weights | ImageNet |
+| Backbone state | Completely frozen |
+| Input image size | 224 × 224 RGB |
+| Batch size | 32 |
+| Maximum epochs | 10 |
+| Completed epochs | 10 |
+| Best epoch by validation loss | 9 |
+| Optimizer | Adam |
+| Initial learning rate | 0.001 |
+| Best validation loss | 0.1339 |
+| Best recorded validation accuracy | 0.9564 |
+| Training time | 33.30 minutes |
+ 
+### Stage 2: Partial Fine-Tuning
+ 
+During Stage 2, the final 30 backbone layers were considered for fine-tuning. Batch-normalization layers remained frozen, leaving 21 backbone layers trainable.
+ 
+| Setting | Value |
+|:---|:---|
+| Final backbone layers considered | 30 |
+| Trainable backbone layers | 21 |
+| BatchNormalization layers | Frozen |
+| Maximum fine-tuning epochs | 8 |
+| Completed fine-tuning epochs | 8 |
+| Best fine-tuning epoch | 8 |
+| Fine-tuning learning rate | 0.00001 |
+| Best validation loss | 0.0683 |
+| Best recorded validation accuracy | 0.9790 |
+| Fine-tuning time | 31.62 minutes |
+ 
+Stage 2 reduced the best validation loss from 0.1339 to 0.0683. Therefore, the partially fine-tuned Stage 2 checkpoint was selected before the test set was evaluated.
+ 
+### Method 3 Model Size and Training Summary
+ 
+| Setting | Value |
+|:---|:---|
+| Total parameters | 23,665,574 |
+| Stage 1 trainable parameters | 77,862 |
+| Fine-tuning trainable parameters | 14,506,534 |
+| Fine-tuning frozen parameters | 9,159,040 |
+| Total completed epochs | 18 |
+| Total training time | 64.92 minutes |
+| Selected checkpoint | Stage 2 partially fine-tuned ResNet50 |
+ 
+The model checkpoints were stored in Google Drive and excluded from GitHub. The Stage 1 checkpoint was approximately 96 MB, while the Stage 2 checkpoint was approximately 211 MB.
+ 
+### Method 3 Test Results
+ 
+| Accuracy | Macro Precision | Macro Recall | Macro F1 | Weighted F1 |
+|---:|---:|---:|---:|---:|
+| 0.9737 | 0.9713 | 0.9698 | 0.9694 | 0.9739 |
+ 
+Method 3 achieved 97.37% test accuracy and a macro F1-score of 0.9694. It produced the strongest result across every principal evaluation metric.
+ 
+The strong performance indicates that the pretrained ResNet50 features transferred effectively to the PlantVillage classification task. Partial fine-tuning further adapted the final portion of the pretrained model to the visual patterns in the leaf images.
+ 
+---
+ 
+## Method Differences
+ 
+The three methods differ in how they represent and learn visual information:
+ 
+| Method | Feature Representation | Spatial Information | Pretrained Features | Model Complexity |
+|:---|:---|:---:|:---:|:---|
+| Method 1: Small CNN | Features learned directly from PlantVillage images | Yes | No | Moderate |
+| Method 2: RGB histograms + MLP | Manually engineered global color distributions | No | No | Low |
+| Method 3: Fine-tuned ResNet50 | Deep pretrained and task-adapted visual features | Yes | Yes | High |
+ 
+Method 2 is the fastest and smallest approach but discards spatial structure. Method 1 learns spatial features directly from the project dataset. Method 3 combines spatial feature learning with knowledge transferred from large-scale pretraining.
 
-| Weighted Precision | Weighted Recall | Weighted F1-score | Training Time |
-|---:|---:|---:|---:|
-| 0.9038 | 0.8858 | 0.8882 | 9.76 minutes |
+## Final Results
 
-The class-weighted CNN achieved a test accuracy of 0.8858 and a macro
-F1-score of 0.8695. Macro recall was 0.8980, showing that the model identified
-a high proportion of test images across the 38 classes when each class was
-given equal importance.
+All three methods were evaluated on the same untouched test subset containing 8,146 images. The methods were ranked using macro F1-score as the principal imbalance-aware metric.
 
-The weighted F1-score of 0.8882 was higher than the macro F1-score of 0.8695.
-This difference shows that performance was stronger when classes with more
-test images contributed proportionally to the measurement. Therefore,
-per-class results and macro metrics are included in addition to accuracy.
+### Official Three-Method Comparison
 
-## Selected Per-Class Results
+| Rank | Method | Accuracy | Macro Precision | Macro Recall | Macro F1 | Weighted F1 |
+|---:|:---|---:|---:|---:|---:|---:|
+| 1 | Method 3: Fine-tuned ResNet50 | 0.9737 | 0.9713 | 0.9698 | 0.9694 | 0.9739 |
+| 2 | Method 1: Class-weighted small CNN | 0.8858 | 0.8602 | 0.8980 | 0.8695 | 0.8882 |
+| 3 | Method 2: RGB histograms + MLP | 0.8124 | 0.7500 | 0.8122 | 0.7703 | 0.8159 |
 
-The following table presents selected classes with relatively strong and
-weak F1-scores. The complete results for all 38 classes are available in
-`results/method1_per_class_results.csv`.
+Method 3 ranked first across every reported metric. Method 1 ranked second, while Method 2 ranked third.
 
-| Class | Precision | Recall | F1-score | Test Images |
-|:---|---:|---:|---:|---:|
-| Corn (maize) - Common rust | 1.0000 | 0.9721 | 0.9858 | 179 |
-| Corn (maize) - Healthy | 0.9940 | 0.9540 | 0.9736 | 174 |
-| Squash - Powdery mildew | 0.9512 | 0.9927 | 0.9715 | 275 |
-| Strawberry - Leaf scorch | 0.9645 | 0.9760 | 0.9702 | 167 |
-| Orange - Huanglongbing | 0.9935 | 0.9322 | 0.9619 | 826 |
-| Tomato - Target Spot | 0.7574 | 0.7251 | 0.7409 | 211 |
-| Corn (maize) - Gray leaf spot | 0.5827 | 0.9610 | 0.7255 | 77 |
-| Potato - Healthy | 0.5641 | 0.9565 | 0.7097 | 23 |
-| Tomato - Spider mites | 0.6013 | 0.7183 | 0.6546 | 252 |
+![Test-set comparison of all three methods](results/method3/three_methods_comparison.png)
 
-The results demonstrate why per-class evaluation is necessary. For example,
-the model achieved high recall but lower precision for some classes, meaning
-that it identified many true images from those classes while also assigning
-images from other classes to them.
+
+## Method 3 Performance Improvements
+
+The following table shows the absolute score differences between Method 3 and the other two methods.
+
+| Comparison | Accuracy Difference | Macro Precision Difference | Macro Recall Difference | Macro F1 Difference | Weighted F1 Difference |
+|:---|---:|---:|---:|---:|---:|
+| Method 3 minus Method 1 | +0.0879 | +0.1111 | +0.0718 | +0.0999 | +0.0857 |
+| Method 3 minus Method 2 | +0.1613 | +0.2213 | +0.1576 | +0.1991 | +0.1580 |
+
+Compared with Method 1, Method 3 improved test accuracy by 0.0879 and macro F1-score by 0.0999.
+
+Compared with Method 2, Method 3 improved test accuracy by 0.1613 and macro F1-score by 0.1991.
+
+## Method 3 Performance Improvements
+
+The following table shows the absolute score differences between Method 3 and the other two methods.
+
+| Comparison | Accuracy Difference | Macro Precision Difference | Macro Recall Difference | Macro F1 Difference | Weighted F1 Difference |
+|:---|---:|---:|---:|---:|---:|
+| Method 3 minus Method 1 | +0.0879 | +0.1111 | +0.0718 | +0.0999 | +0.0857 |
+| Method 3 minus Method 2 | +0.1613 | +0.2213 | +0.1576 | +0.1991 | +0.1580 |
+
+Compared with Method 1, Method 3 improved test accuracy by 0.0879 and macro F1-score by 0.0999.
+
+Compared with Method 2, Method 3 improved test accuracy by 0.1613 and macro F1-score by 0.1991.
+
 
 ## Visual Results
 
