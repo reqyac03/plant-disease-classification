@@ -1,0 +1,4 @@
+method,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,macro_f1_rank
+Method 3: Fine-tuned ResNet50,0.9737294377608642,0.9713324712391831,0.9698179793644398,0.9694148573537253,0.973938975622959,1
+Method 1: Class-weighted small CNN,0.8858,0.8602,0.898,0.8695,0.8882,2
+Method 2: RGB histograms + MLP,0.8124,0.75,0.8122,0.7703,0.8159,3

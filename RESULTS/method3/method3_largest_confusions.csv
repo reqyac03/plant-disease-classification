@@ -1,0 +1,39 @@
+true_class,most_confused_with,confused_images,true_class_test_images,confusion_proportion
+Tomato - Target Spot,Tomato - healthy,35,211,0.16587677725118483
+Corn (maize) - Northern Leaf Blight,Corn (maize) - Cercospora leaf spot Gray leaf spot,21,147,0.14285714285714285
+Tomato - Early blight,Tomato - Late blight,15,150,0.1
+Tomato - Spider mites Two-spotted spider mite,Tomato - healthy,16,252,0.06349206349206349
+Peach - healthy,Apple - healthy,3,54,0.05555555555555555
+Potato - healthy,Potato - Late blight,1,23,0.043478260869565216
+"Pepper, bell - Bacterial spot","Pepper, bell - healthy",4,150,0.02666666666666667
+Corn (maize) - Cercospora leaf spot Gray leaf spot,Corn (maize) - Northern Leaf Blight,2,77,0.025974025974025976
+Tomato - Bacterial spot,Tomato - Target Spot,8,319,0.025078369905956112
+Tomato - Tomato Yellow Leaf Curl Virus,Tomato - Spider mites Two-spotted spider mite,20,803,0.024906600249066
+Apple - Cedar apple rust,Apple - Apple scab,1,41,0.024390243902439025
+Apple - Apple scab,Apple - healthy,2,94,0.02127659574468085
+Raspberry - healthy,Tomato - healthy,1,55,0.01818181818181818
+Tomato - Tomato mosaic virus,Tomato - Septoria leaf spot,1,56,0.017857142857142856
+Tomato - Late blight,Tomato - healthy,5,287,0.017421602787456445
+Tomato - Leaf Mold,Tomato - Septoria leaf spot,2,143,0.013986013986013986
+"Pepper, bell - healthy",Soybean - healthy,3,222,0.013513513513513514
+Potato - Late blight,Potato - healthy,2,150,0.013333333333333334
+Tomato - Septoria leaf spot,Tomato - healthy,3,265,0.011320754716981131
+Cherry (including sour) - Powdery mildew,Apple - healthy,1,158,0.006329113924050633
+Grape - Black rot,Grape - Esca (Black Measles),1,177,0.005649717514124294
+Corn (maize) - Common rust ,Corn (maize) - Northern Leaf Blight,1,179,0.00558659217877095
+Grape - Esca (Black Measles),Grape - Black rot,1,207,0.004830917874396135
+Tomato - healthy,Corn (maize) - healthy,1,239,0.0041841004184100415
+Apple - healthy,Tomato - healthy,1,246,0.0040650406504065045
+Orange - Haunglongbing (Citrus greening),Apple - healthy,2,826,0.002421307506053269
+Apple - Black rot,Apple - Apple scab,0,93,0.0
+Blueberry - healthy,Apple - Apple scab,0,226,0.0
+Cherry (including sour) - healthy,Apple - Apple scab,0,128,0.0
+Corn (maize) - healthy,Apple - Apple scab,0,174,0.0
+Grape - Leaf blight (Isariopsis Leaf Spot),Apple - Apple scab,0,162,0.0
+Grape - healthy,Apple - Apple scab,0,64,0.0
+Peach - Bacterial spot,Apple - Apple scab,0,344,0.0
+Potato - Early blight,Apple - Apple scab,0,150,0.0
+Soybean - healthy,Apple - Apple scab,0,764,0.0
+Squash - Powdery mildew,Apple - Apple scab,0,275,0.0
+Strawberry - Leaf scorch,Apple - Apple scab,0,167,0.0
+Strawberry - healthy,Apple - Apple scab,0,68,0.0
