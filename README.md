@@ -376,21 +376,6 @@ All three methods were evaluated on the same untouched test subset containing 8,
 
 Method 3 ranked first across every reported metric. Method 1 ranked second, while Method 2 ranked third.
 
-![Test-set comparison of all three methods](results/method3/three_methods_comparison.png)
-
-
-## Method 3 Performance Improvements
-
-The following table shows the absolute score differences between Method 3 and the other two methods.
-
-| Comparison | Accuracy Difference | Macro Precision Difference | Macro Recall Difference | Macro F1 Difference | Weighted F1 Difference |
-|:---|---:|---:|---:|---:|---:|
-| Method 3 minus Method 1 | +0.0879 | +0.1111 | +0.0718 | +0.0999 | +0.0857 |
-| Method 3 minus Method 2 | +0.1613 | +0.2213 | +0.1576 | +0.1991 | +0.1580 |
-
-Compared with Method 1, Method 3 improved test accuracy by 0.0879 and macro F1-score by 0.0999.
-
-Compared with Method 2, Method 3 improved test accuracy by 0.1613 and macro F1-score by 0.1991.
 
 ## Method 3 Performance Improvements
 
